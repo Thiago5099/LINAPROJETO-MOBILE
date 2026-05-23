@@ -1,0 +1,8 @@
+## This file is an EXAMPLE of local.properties
+# Copy this file to local.properties and add your actual values
+#
+# Location of the SDK. This is only used by Gradle.
+sdk.dir=C\:\\Users\\YOUR_USERNAME\\AppData\\Local\\Android\\Sdk
+
+# Claude API Key - Get your key from https://console.anthropic.com/
+CLAUDE_API_KEY=your_api_key_here

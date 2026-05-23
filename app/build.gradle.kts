@@ -25,7 +25,10 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // Expõe a chave da API via BuildConfig
-        buildConfigField("String", "CLAUDE_API_KEY", "\"${localProperties.getProperty("CLAUDE_API_KEY", "")}\"")
+        // Prioridade: 1. Variável de ambiente, 2. local.properties
+        val apiKey = System.getenv("CLAUDE_API_KEY") 
+            ?: localProperties.getProperty("CLAUDE_API_KEY", "")
+        buildConfigField("String", "CLAUDE_API_KEY", "\"$apiKey\"")
     }
 
     buildFeatures {
