@@ -95,8 +95,7 @@ public class PerfilPremiumFragment extends Fragment {
                     String dataNasc = usuario.getDataNascimento();
                     Log.d("PerfilPremium", "dataNascimento recebida da API: [" + dataNasc + "]");
                     
-                    // Procura o TextView de idade - como não tem ID no XML, vamos procurar pelo texto
-                    TextView tvIdade = encontrarTextViewPorTexto(view, "22 Anos");
+                    TextView tvIdade = view.findViewById(R.id.textIdade);
                     
                     if (tvIdade != null && dataNasc != null && !dataNasc.isEmpty()) {
                         try {
@@ -119,8 +118,8 @@ public class PerfilPremiumFragment extends Fragment {
                         }
                     }
 
-                    // Procura o TextView de restrição
-                    TextView tvRestricao = encontrarTextViewPorTexto(view, "celíaca(a)");
+                    // Preenche restrição
+                    TextView tvRestricao = view.findViewById(R.id.textRestricao);
                     
                     if (tvRestricao != null) {
                         List<String> restricoes = usuario.getRestricoes();

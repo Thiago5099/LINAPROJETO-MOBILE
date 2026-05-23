@@ -14,14 +14,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <!-- TIPO -->
+        <!-- TIPO (oculto, pois agora está no header) -->
         <TextView
             android:id="@+id/txtTipo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Café da Manhã"
             android:textSize="12sp"
-            android:textColor="#777"/>
+            android:textColor="#777"
+            android:visibility="gone"/>
 
         <!-- TITULO -->
         <TextView
@@ -30,8 +31,7 @@
             android:layout_height="wrap_content"
             android:text="Refeição"
             android:textStyle="bold"
-            android:textSize="16sp"
-            android:layout_marginTop="4dp"/>
+            android:textSize="16sp"/>
 
         <!-- INFO -->
         <TextView

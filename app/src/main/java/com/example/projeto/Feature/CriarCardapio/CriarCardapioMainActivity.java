@@ -3,6 +3,7 @@ package com.example.projeto.Feature.CriarCardapio;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -41,6 +42,8 @@ public class CriarCardapioMainActivity extends AppCompatActivity {
     List<Set<Integer>> selecoesPorDia;
 
     private volatile boolean catalogoCarregado = false;
+    
+    List<Button> botoesDias = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,13 +73,7 @@ public class CriarCardapioMainActivity extends AppCompatActivity {
         contador.setText("Carregando refeições...");
         setNavegacaoHabilitada(false);
 
-        findViewById(R.id.chipSeg).setOnClickListener(v -> trocar(0));
-        findViewById(R.id.chipTer).setOnClickListener(v -> trocar(1));
-        findViewById(R.id.chipQua).setOnClickListener(v -> trocar(2));
-        findViewById(R.id.chipQui).setOnClickListener(v -> trocar(3));
-        findViewById(R.id.chipSex).setOnClickListener(v -> trocar(4));
-        findViewById(R.id.chipSab).setOnClickListener(v -> trocar(5));
-        findViewById(R.id.chipDom).setOnClickListener(v -> trocar(6));
+        criarBotoesDias();
 
         findViewById(R.id.btnSalvarCardapio).setOnClickListener(v -> {
             if (!catalogoCarregado) return;
@@ -88,12 +85,32 @@ public class CriarCardapioMainActivity extends AppCompatActivity {
 
     private void setNavegacaoHabilitada(boolean habilitada) {
         findViewById(R.id.btnSalvarCardapio).setEnabled(habilitada);
-        int[] chips = {
-                R.id.chipSeg, R.id.chipTer, R.id.chipQua, R.id.chipQui,
-                R.id.chipSex, R.id.chipSab, R.id.chipDom
-        };
-        for (int id : chips) {
-            findViewById(id).setEnabled(habilitada);
+        for (Button btn : botoesDias) {
+            btn.setEnabled(habilitada);
+        }
+    }
+
+    private void criarBotoesDias() {
+        LinearLayout layout = findViewById(R.id.layoutDias);
+        layout.removeAllViews();
+        botoesDias.clear();
+
+        for (int i = 0; i < dias.size(); i++) {
+            final int index = i;
+            Button btn = new Button(this);
+            btn.setText(dias.get(i));
+            btn.setBackgroundResource(R.drawable.bg_cardapio_dia_nao_selecionado);
+            btn.setTextColor(0xFF000000);
+            btn.setPadding(40, 15, 40, 15);
+            botoesDias.add(btn);
+
+            btn.setOnClickListener(v -> trocar(index));
+
+            layout.addView(btn);
+        }
+
+        if (!botoesDias.isEmpty()) {
+            botoesDias.get(0).performClick();
         }
     }
 
@@ -185,6 +202,10 @@ public class CriarCardapioMainActivity extends AppCompatActivity {
 
     private void atualizarTela() {
         txtDia.setText(dias.get(diaAtual));
+        
+        // Atualizar cores dos botões
+        atualizarCoresBotoes();
+        
         if (cardapio == null) {
             return;
         }
@@ -196,5 +217,20 @@ public class CriarCardapioMainActivity extends AppCompatActivity {
                 sel,
                 total -> contador.setText(total + "/4 períodos")
         ));
+    }
+    
+    private void atualizarCoresBotoes() {
+        for (int i = 0; i < botoesDias.size(); i++) {
+            Button btn = botoesDias.get(i);
+            if (i == diaAtual) {
+                // Botão selecionado - verde com texto branco
+                btn.setBackgroundResource(R.drawable.bg_cardapio_dia_selecionado);
+                btn.setTextColor(0xFFFFFFFF);
+            } else {
+                // Botão não selecionado - cinza com texto preto
+                btn.setBackgroundResource(R.drawable.bg_cardapio_dia_nao_selecionado);
+                btn.setTextColor(0xFF000000);
+            }
+        }
     }
 }

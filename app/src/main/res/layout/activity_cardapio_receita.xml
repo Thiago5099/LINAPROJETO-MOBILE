@@ -4,12 +4,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="wrap_content"
+    android:fillViewport="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#F0F0F0">
+        android:background="@android:color/transparent"
+        android:layout_marginBottom="20dp"
+        android:paddingBottom="24dp">
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cardReceitaTop"
@@ -28,27 +31,33 @@
                 android:padding="16dp"
                 android:background="#FFFFFF">
 
+                <!-- Botão Voltar: width/height = tamanho do botão | padding = tamanho da seta (menos padding = seta maior) -->
                 <ImageButton
                     android:id="@+id/buttonVoltarReceita"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:rotation="180"
                     android:adjustViewBounds="true"
                     android:background="@drawable/bg_btn_voltar_circulo"
                     android:backgroundTint="#119488"
-                    android:padding="12dp"
+                    android:padding="8dp"
                     android:scaleType="centerInside"
                     android:src="@drawable/bg_btn_voltar_seta"
-                    android:layout_marginStart="20dp" />
+                    android:layout_marginStart="20dp"
+                    />
 
                 <TextView
-                    android:layout_width="149dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginStart="8dp"
                     android:text="Receita"
                     android:textSize="20sp"
-                    android:textStyle="bold" />
-
+                    android:textStyle="bold"
+                    android:layout_marginStart="8dp"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:textColor="@color/black"
+                    />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
@@ -67,7 +76,7 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="16dp">
 

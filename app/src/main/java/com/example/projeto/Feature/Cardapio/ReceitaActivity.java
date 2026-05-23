@@ -6,8 +6,12 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.activity.EdgeToEdge;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.example.projeto.R;
 import com.example.projeto.Data.BancoHelper;
@@ -65,8 +69,15 @@ public class ReceitaActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle b) {
+        EdgeToEdge.enable(this);
         super.onCreate(b);
         setContentView(R.layout.activity_cardapio_receita);
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
 
         ImageButton btnVoltar = findViewById(R.id.buttonVoltarReceita);
         btnVoltar.setOnClickListener(v -> finish());

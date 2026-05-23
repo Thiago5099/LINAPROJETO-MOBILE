@@ -132,11 +132,21 @@ public class ComprasAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         void bind(ComprasIngrediente i) {
             nome.setText(i.getNome());
             qtd.setText("(" + ComprasQuantidadeFormatter.resumo(i.getQuantidade(), i.getUnidade()) + ")");
+            
+            // Remove o listener antes de atualizar o estado para evitar triggers indesejados
+            check.setOnCheckedChangeListener(null);
             check.setChecked(i.isComprado());
 
+            // Adiciona o listener após definir o estado
             check.setOnCheckedChangeListener((b, checked) -> {
                 i.setComprado(checked);
                 onCheckChanged.run();
+            });
+            
+            // Torna o card inteiro clicável
+            itemView.setOnClickListener(v -> {
+                // Inverte o estado do checkbox
+                check.setChecked(!check.isChecked());
             });
         }
     }
