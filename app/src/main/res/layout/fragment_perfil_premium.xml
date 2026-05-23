@@ -90,7 +90,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="8dp"
-                    android:text="Rafaella Andriotta"
+                    android:text=""
                     android:textColor="@color/black"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -130,10 +130,11 @@
                             android:contentDescription="Aniversário"/>
 
                         <TextView
+                            android:id="@+id/textIdade"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="6dp"
-                            android:text="22 Anos"
+                            android:text="-- Anos"
                             android:textColor="@color/black"
                             android:textSize="13sp" />
                     </LinearLayout>
@@ -158,10 +159,11 @@
                             android:src="@drawable/ic_perfil_restricao" />
 
                         <TextView
+                            android:id="@+id/textRestricao"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="6dp"
-                            android:text="celíaca(a)"
+                            android:text="Nenhuma"
                             android:textColor="@color/black"
                             android:textSize="13sp" />
                     </LinearLayout>

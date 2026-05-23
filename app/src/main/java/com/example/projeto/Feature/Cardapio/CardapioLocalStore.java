@@ -100,9 +100,7 @@ public final class CardapioLocalStore {
     }
 
     static String tipoParaExibicao(String tipo) {
-        if (tipo != null && tipo.toLowerCase().contains("lanche")) {
-            return "Lanche";
-        }
+        // Mantém o tipo original para que a busca no banco funcione corretamente
         return tipo != null ? tipo : "";
     }
 

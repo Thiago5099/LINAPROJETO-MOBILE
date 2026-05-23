@@ -13,10 +13,12 @@
         android:padding="12dp"
         android:gravity="center_vertical">
 
+        <!-- Checkbox: buttonTint = cor do checkbox (fundo quando marcado e borda quando desmarcado) -->
         <CheckBox
             android:id="@+id/checkItem"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:buttonTint="@color/checkbox_compras_tint"/>
 
         <TextView
             android:id="@+id/txtNome"

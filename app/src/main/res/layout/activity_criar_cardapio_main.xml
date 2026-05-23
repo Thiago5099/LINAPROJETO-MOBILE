@@ -28,16 +28,18 @@
     <!-- SUBTÍTULO CENTRAL -->
 
 
+    <!-- Botão Voltar: width/height = tamanho do botão | padding = tamanho da seta (menos padding = seta maior) -->
     <ImageButton
         android:id="@+id/buttonVoltarReceita"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
         android:layout_marginStart="24dp"
         android:layout_marginTop="20dp"
+        android:rotation="180"
         android:adjustViewBounds="true"
         android:background="@drawable/bg_btn_voltar_circulo"
         android:backgroundTint="#119488"
-        android:padding="12dp"
+        android:padding="8dp"
         android:scaleType="centerInside"
         android:src="@drawable/bg_btn_voltar_seta"
         app:layout_constraintBottom_toBottomOf="@id/titulo"
@@ -81,65 +83,13 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <com.google.android.material.chip.ChipGroup
-            android:id="@+id/chipGroupDias"
+        <LinearLayout
+            android:id="@+id/layoutDias"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:singleSelection="true"
-            app:chipSpacing="8dp"
+            android:orientation="horizontal"
             android:paddingStart="16dp"
-            android:paddingEnd="16dp">
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipSeg"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Segunda"
-                style="@style/Widget.MaterialComponents.Chip.Choice"/>
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipTer"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Terça"
-                style="@style/Widget.MaterialComponents.Chip.Choice"/>
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipQua"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Quarta"
-                style="@style/Widget.MaterialComponents.Chip.Choice"/>
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipQui"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Quinta"
-                style="@style/Widget.MaterialComponents.Chip.Choice"/>
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipSex"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Sexta"
-                style="@style/Widget.MaterialComponents.Chip.Choice"/>
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipSab"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Sábado"
-                style="@style/Widget.MaterialComponents.Chip.Choice"/>
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipDom"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Domingo"
-                style="@style/Widget.MaterialComponents.Chip.Choice"/>
-
-        </com.google.android.material.chip.ChipGroup>
+            android:paddingEnd="16dp"/>
 
     </HorizontalScrollView>
 
@@ -183,13 +133,13 @@
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="16dp"
-        android:backgroundTint="#1976D2"
-        android:text="Salvar cardápio da semana"
+        android:backgroundTint="#0078FF"
+        android:text="Próximo dia "
         android:textAllCaps="false"
         android:textColor="@android:color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent" />
 
     <androidx.recyclerview.widget.RecyclerView
