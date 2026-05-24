@@ -65,7 +65,6 @@ public class MudarCardapioActivity extends AppCompatActivity {
         recycler.setLayoutManager(new LinearLayoutManager(this));
 
         findViewById(R.id.buttonVoltarReceita).setOnClickListener(v -> finish());
-        findViewById(R.id.btnContinuarMesma).setOnClickListener(v -> finish());
 
         List<Prato> opcoes = new BancoHelper(this).listarPratosPorPeriodo(periodo, nomeAtual);
         recycler.setAdapter(new OpcaoAdapter(this, opcoes, tipo, periodo, prato -> {

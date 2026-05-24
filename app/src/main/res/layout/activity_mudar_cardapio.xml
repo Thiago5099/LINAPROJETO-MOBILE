@@ -128,20 +128,5 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- BOTÃO RODAPÉ -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="16dp"
-        android:background="#FFFFFF">
-
-        <Button
-            android:id="@+id/btnContinuarMesma"
-            android:text="Continuar com a mesma refeição"
-            android:backgroundTint="#1E90FF"
-            android:textColor="#FFFFFF"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-    </LinearLayout>
 
 </LinearLayout>

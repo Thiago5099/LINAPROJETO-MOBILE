@@ -82,37 +82,46 @@ public class ComprasAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             switch (item.getCategoria()) {
                 case "Frutas e Vegetais":
                     icon.setImageResource(R.drawable.ic_compras_frutas);
+                    icon.setVisibility(View.VISIBLE);
                     break;
                 case "Grãos e Cereais":
                     icon.setImageResource(R.drawable.ic_compras_graos);
+                    icon.setVisibility(View.VISIBLE);
                     break;
                 case "Laticínios":
                     icon.setImageResource(R.drawable.ic_compras_laticinios);
+                    icon.setVisibility(View.VISIBLE);
                     break;
                 case "Proteínas":
                     icon.setImageResource(R.drawable.ic_compras_proteinas);
+                    icon.setVisibility(View.VISIBLE);
                     break;
                 case "Outros":
-                    icon.setImageResource(R.drawable.ic_compras_graos);
+                    // Categoria "Outros" não tem ícone, apenas texto
+                    icon.setVisibility(View.GONE);
                     break;
                 default:
                     icon.setImageResource(R.drawable.ic_compras_graos);
+                    icon.setVisibility(View.VISIBLE);
             }
 
-            int widthInDp = 21;
-            int heightInDp = 21;
+            // Define o tamanho do ícone apenas se ele estiver visível
+            if (icon.getVisibility() == View.VISIBLE) {
+                int widthInDp = 21;
+                int heightInDp = 21;
 
-            int widthInPx = (int) TypedValue.applyDimension(
-                    TypedValue.COMPLEX_UNIT_DIP, widthInDp, icon.getResources().getDisplayMetrics()
-            );
-            int heightInPx = (int) TypedValue.applyDimension(
-                    TypedValue.COMPLEX_UNIT_DIP, heightInDp, icon.getResources().getDisplayMetrics()
-            );
+                int widthInPx = (int) TypedValue.applyDimension(
+                        TypedValue.COMPLEX_UNIT_DIP, widthInDp, icon.getResources().getDisplayMetrics()
+                );
+                int heightInPx = (int) TypedValue.applyDimension(
+                        TypedValue.COMPLEX_UNIT_DIP, heightInDp, icon.getResources().getDisplayMetrics()
+                );
 
-            ViewGroup.LayoutParams params = icon.getLayoutParams();
-            params.width = widthInPx;
-            params.height = heightInPx;
-            icon.setLayoutParams(params);
+                ViewGroup.LayoutParams params = icon.getLayoutParams();
+                params.width = widthInPx;
+                params.height = heightInPx;
+                icon.setLayoutParams(params);
+            }
         }
     }
 
