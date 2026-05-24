@@ -1,4 +1,4 @@
-package com.example.projeto;
+package com.example.projeto.Chatbot;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -18,9 +18,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
-import com.example.projeto.models.ClaudeApiService;
+import com.example.projeto.Chatbot.models.ClaudeApiService;
+import com.example.projeto.R;
 
-public class MainActivity extends AppCompatActivity {
+public class ChatbotMainActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
     private EditText editText;
@@ -35,7 +36,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_chatbot);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
@@ -112,7 +113,7 @@ public class MainActivity extends AppCompatActivity {
         @Override
         public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
             View view = LayoutInflater.from(parent.getContext())
-                    .inflate(viewType == 1 ? R.layout.item_mensagem_usuario : R.layout.item_mensagem_bot, parent, false);
+                    .inflate(viewType == 1 ? R.layout.activity_chatbot_item_mensagem_usuario : R.layout.activity_chatbot_item_mensagem, parent, false);
             return new ViewHolder(view);
         }
 

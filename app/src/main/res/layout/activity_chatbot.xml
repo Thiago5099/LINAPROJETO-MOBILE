@@ -24,7 +24,7 @@
         <View
             android:layout_width="12dp"
             android:layout_height="12dp"
-            android:background="@drawable/ic_dot_green"/>
+            android:background="@drawable/ic_chatbot_dot_green"/>
 
         <TextView
             android:layout_width="0dp"
@@ -71,7 +71,7 @@
         <ImageView
             android:layout_width="64dp"
             android:layout_height="64dp"
-            android:src="@drawable/ic_heart"
+            android:src="@drawable/bg_chatbot_heart"
             android:contentDescription="Ícone do chatbot"/>
 
         <TextView
@@ -121,7 +121,7 @@
             android:layout_weight="1"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:background="@drawable/bg_input"
+            android:background="@drawable/bg_chatbot_input"
             android:paddingHorizontal="16dp"
             android:paddingVertical="4dp">
 
@@ -146,7 +146,7 @@
             android:id="@+id/btnEnviar"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:src="@drawable/ic_send"
+            android:src="@drawable/ic_chatbot_send"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Enviar"
             android:layout_marginStart="8dp"
