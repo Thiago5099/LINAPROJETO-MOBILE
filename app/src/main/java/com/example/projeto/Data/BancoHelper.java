@@ -19,7 +19,7 @@ import java.util.Map;
 public class BancoHelper extends SQLiteOpenHelper {
 
     private static final String NOME_BANCO = "lina_cardapio.db";
-    private static final int VERSAO = 4;
+    private static final int VERSAO = 6;
     private static final String[] DIAS = {
             "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"
     };
@@ -37,6 +37,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "tempo INTEGER NOT NULL," +
                 "calorias INTEGER NOT NULL," +
                 "restricoes TEXT NOT NULL," +
+                "imagem TEXT," +
                 "ingredientes_texto TEXT NOT NULL," +
                 "preparo TEXT NOT NULL," +
                 "nutricional TEXT NOT NULL)");
@@ -126,7 +127,8 @@ public class BancoHelper extends SQLiteOpenHelper {
             }
         }
 
-        Cursor c = db.rawQuery("SELECT id, periodo, nome, tempo, calorias, restricoes, " +
+        // CORRIGIDO: campo "imagem" incluído na query (índice 5)
+        Cursor c = db.rawQuery("SELECT id, periodo, nome, tempo, calorias, restricoes, imagem, " +
                         "ingredientes_texto, preparo, nutricional FROM receitas WHERE " + where + " LIMIT 1",
                 args.toArray(new String[0]));
         try {
@@ -134,8 +136,16 @@ public class BancoHelper extends SQLiteOpenHelper {
                 return null;
             }
             return new ReceitaDetalhe(
-                    c.getLong(0), c.getString(1), c.getString(2), c.getInt(3),
-                    c.getInt(4), c.getString(5), c.getString(6), c.getString(7), c.getString(8));
+                    c.getLong(0),    // id
+                    c.getString(1),  // periodo
+                    c.getString(2),  // nome
+                    c.getInt(3),     // tempo
+                    c.getInt(4),     // calorias
+                    c.getString(5),  // restricoes
+                    c.getString(6),  // imagem
+                    c.getString(7),  // ingredientes_texto
+                    c.getString(8),  // preparo
+                    c.getString(9)); // nutricional
         } finally {
             c.close();
         }
@@ -256,6 +266,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Omelete com Legumes",
                 10, 220,
                 "Sem Glúten\nSem Lactose",
+                "ic_receitas_refeicao_cafe_1",
 
                 "- 2 ovos\n" +
                         "- 1/2 xícara de tomate\n" +
@@ -297,6 +308,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Iogurte com Banana e Chia",
                 5, 250,
                 "Sem Glúten",
+                "ic_receitas_refeicao_cafe_2",
 
                 "- 1 pote de iogurte\n" +
                         "- 1 banana\n" +
@@ -331,6 +343,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Tapioca com Queijo",
                 8, 250,
                 "Sem Glúten",
+                "ic_receitas_refeicao_cafe_3",
 
                 "- 2 colheres de tapioca\n" +
                         "- 1 fatia de queijo",
@@ -364,6 +377,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Vitamina de Banana",
                 5, 210,
                 "Sem Glúten",
+                "ic_receitas_refeicao_cafe_4",
 
                 "- 1 banana\n" +
                         "- 200 ml de leite\n" +
@@ -390,7 +404,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                         "- Potássio: 400 mg");
 
         inserirIngrediente(db, vitamina, "Banana", 1, "unidade", "Frutas e Vegetais");
-        inserirIngrediente(db, vitamina, "Leite", 200, "unidade", "Outros");
+        inserirIngrediente(db, vitamina, "Leite", 1, "unidade", "Outros");
         inserirIngrediente(db, vitamina, "Aveia", 1, "unidade", "Grãos e Cereais");
 
         //======================================== ALMOÇO ========================================
@@ -400,6 +414,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Frango e Arroz",
                 25, 400,
                 "Sem Glúten\nSem Lactose",
+                "ic_receitas_refeicao_almoco_1",
 
                 "- 100 g de frango\n" +
                         "- 1/2 xícara de arroz\n" +
@@ -435,6 +450,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Carne com Batata Doce",
                 30, 420,
                 "Sem Glúten\nSem Lactose",
+                "ic_receitas_refeicao_almoco_2",
 
                 "- 100 g de carne\n" +
                         "- 1 batata doce",
@@ -467,6 +483,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Peixe com Legumes",
                 25, 350,
                 "Sem Glúten\nSem Lactose",
+                "ic_receitas_refeicao_almoco_3",
 
                 "- 1 filé de peixe\n" +
                         "- 1 xícara de legumes\n" +
@@ -500,6 +517,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Omelete Completo",
                 15, 300,
                 "Sem Glúten",
+                "ic_receitas_refeicao_almoco_4",
 
                 "- 3 ovos\n" +
                         "- 1/2 xícara de legumes\n" +
@@ -535,6 +553,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Mix de Castanhas",
                 2, 180,
                 "Sem Glúten\nSem Lactose",
+                "ic_receitas_refeicao_lanche_1",
 
                 "- 30 g de castanhas",
 
@@ -556,6 +575,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Maçã com Pasta de Amendoim",
                 5, 200,
                 "Sem Glúten\nSem Lactose",
+                "ic_receitas_refeicao_lanche_2",
 
                 "- 1 maçã\n" +
                         "- 1 colher de pasta de amendoim",
@@ -582,6 +602,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Iogurte com Granola",
                 3, 190,
                 "Sem Glúten",
+                "ic_receitas_refeicao_lanche_3",
 
                 "- 1 iogurte\n" +
                         "- 2 colheres de granola",
@@ -607,6 +628,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Smoothie",
                 5, 160,
                 "Sem Glúten\nSem Lactose",
+                "ic_receitas_refeicao_lanche_4",
 
                 "- 1 xícara de frutas\n" +
                         "- 200 ml de líquido",
@@ -635,6 +657,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Sopa de Legumes com Frango",
                 30, 250,
                 "Sem Glúten\nSem Lactose",
+                "ic_receitas_refeicao_janta_1",
 
                 "- 100 g de frango\n" +
                         "- 1 xícara de legumes\n" +
@@ -663,6 +686,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Salada Proteica",
                 15, 280,
                 "Sem Glúten\nSem Lactose",
+                "ic_receitas_refeicao_janta_2",
 
                 "- Folhas verdes\n" +
                         "- 100 g de frango ou 2 ovos\n" +
@@ -690,6 +714,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Omelete Leve",
                 10, 220,
                 "Sem Glúten\nSem Lactose",
+                "ic_receitas_refeicao_janta_3",
 
                 "- 2 ovos\n" +
                         "- 1 pitada de sal",
@@ -716,6 +741,7 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "Tapioca",
                 10, 240,
                 "Sem Glúten",
+                "ic_receitas_refeicao_janta_4",
 
                 "- 2 colheres de tapioca\n" +
                         "- Recheio a gosto",
@@ -739,13 +765,14 @@ public class BancoHelper extends SQLiteOpenHelper {
     }
 
     private long inserirReceita(SQLiteDatabase db, String periodo, String nome, int tempo, int calorias,
-                                String restricoes, String ingredientes, String preparo, String nutricional) {
+                                String restricoes, String imagem, String ingredientes, String preparo, String nutricional) {
         ContentValues cv = new ContentValues();
         cv.put("periodo", periodo);
         cv.put("nome", nome);
         cv.put("tempo", tempo);
         cv.put("calorias", calorias);
         cv.put("restricoes", restricoes);
+        cv.put("imagem", imagem);
         cv.put("ingredientes_texto", ingredientes);
         cv.put("preparo", preparo);
         cv.put("nutricional", nutricional);
@@ -770,18 +797,20 @@ public class BancoHelper extends SQLiteOpenHelper {
         public final int tempo;
         public final int calorias;
         public final String restricoes;
+        public final String imagem; // ← NOVO: nome do drawable da imagem da receita
         public final String ingredientes;
         public final String preparo;
         public final String nutricional;
 
         ReceitaDetalhe(long id, String periodo, String nome, int tempo, int calorias,
-                       String restricoes, String ingredientes, String preparo, String nutricional) {
+                       String restricoes, String imagem, String ingredientes, String preparo, String nutricional) {
             this.id = id;
             this.periodo = periodo;
             this.nome = nome;
             this.tempo = tempo;
             this.calorias = calorias;
             this.restricoes = restricoes;
+            this.imagem = imagem; // ← NOVO
             this.ingredientes = ingredientes;
             this.preparo = preparo;
             this.nutricional = nutricional;

@@ -170,52 +170,18 @@
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
-                <!-- Tags (Sem Glúten, Sem Lactose) -->
+                <!--
+                    Tags de restrição (Sem Glúten, Sem Lactose, etc.)
+                    Container vazio — as tags são criadas dinamicamente em ReceitaActivity
+                    via aplicarTagsRestricao(). Aparece apenas 1 tag se a receita tiver
+                    somente uma restrição; 2 tags se tiver duas, e assim por diante.
+                -->
                 <LinearLayout
                     android:id="@+id/layoutTags"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:orientation="horizontal">
-
-                    <androidx.cardview.widget.CardView
-                        android:id="@+id/cardTagSemGluten"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:cardCornerRadius="12dp"
-                        android:backgroundTint="#B8E3D8"
-                        android:layout_marginEnd="8dp">
-
-                        <TextView
-                            android:id="@+id/textTagSemGluten"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:padding="6dp"
-                            android:text="Sem 1"
-                            android:textColor="#000000"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-                    </androidx.cardview.widget.CardView>
-
-                    <androidx.cardview.widget.CardView
-                        android:id="@+id/cardTagSemLactose"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:cardCornerRadius="12dp"
-                        android:backgroundTint="#B8E3D8">
-
-                        <TextView
-                            android:id="@+id/textTagSemLactose"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:padding="6dp"
-                            android:text="Sem 2"
-                            android:textColor="#000000"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-                    </androidx.cardview.widget.CardView>
-
-                </LinearLayout>
+                    android:orientation="horizontal" />
 
                 <!-- Ingredientes -->
                 <TextView
