@@ -1,4 +1,4 @@
-package com.example.projeto.Chatbot.models;
+package com.example.projeto.Feature.Chatbot.models;
 
 import com.example.projeto.BuildConfig;
 

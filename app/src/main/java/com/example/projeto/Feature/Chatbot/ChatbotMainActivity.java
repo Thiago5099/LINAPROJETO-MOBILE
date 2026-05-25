@@ -1,5 +1,6 @@
-package com.example.projeto.Chatbot;
+package com.example.projeto.Feature.Chatbot;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,7 +19,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
-import com.example.projeto.Chatbot.models.ClaudeApiService;
+import com.example.projeto.Feature.Chatbot.models.ClaudeApiService;
 import com.example.projeto.R;
 
 public class ChatbotMainActivity extends AppCompatActivity {
@@ -49,6 +50,14 @@ public class ChatbotMainActivity extends AppCompatActivity {
         editText = findViewById(R.id.editTextMensagem);
         btnEnviar = findViewById(R.id.btnEnviar);
         layoutBoasVindas = findViewById(R.id.layoutBoasVindas);
+
+        ImageButton btnVoltar = findViewById(R.id.buttonVoltarReceita);
+        btnVoltar.setOnClickListener(v -> {
+            Intent intent = new Intent(this, com.example.projeto.Feature.Menu.Menu.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+            finish();
+        });
 
         adapter = new MensagemAdapter(mensagens);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));

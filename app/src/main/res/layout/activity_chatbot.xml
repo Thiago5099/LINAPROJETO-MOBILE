@@ -21,10 +21,19 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <View
-            android:layout_width="12dp"
-            android:layout_height="12dp"
-            android:background="@drawable/ic_chatbot_dot_green"/>
+        <ImageButton
+            android:id="@+id/buttonVoltarReceita"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:rotation="180"
+            android:adjustViewBounds="true"
+            android:background="@drawable/bg_btn_voltar_circulo"
+            android:backgroundTint="#119488"
+            android:padding="8dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/bg_btn_voltar_seta"
+            android:layout_marginStart="20dp"
+            />
 
         <TextView
             android:layout_width="0dp"
@@ -71,7 +80,7 @@
         <ImageView
             android:layout_width="64dp"
             android:layout_height="64dp"
-            android:src="@drawable/bg_chatbot_heart"
+            android:src="@drawable/ic_chatbot_btn_entrada"
             android:contentDescription="Ícone do chatbot"/>
 
         <TextView

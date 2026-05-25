@@ -84,7 +84,7 @@
 
         <!-- Criar Cardápio -->
         <activity
-            android:name=".Chatbot.ChatbotMainActivity"
+            android:name=".Feature.Chatbot.ChatbotMainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
