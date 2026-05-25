@@ -1,0 +1,76 @@
+<LinearLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:orientation="vertical"
+android:background="@android:color/white"
+android:layout_marginTop="-30dp">
+
+<!-- HEADER (BRANCO) -->
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@android:color/white"
+    android:orientation="vertical">
+
+    <!-- Título principal -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="18dp"
+        android:text="Lista de Compras"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="2dp"
+        android:textColor="@color/black"
+        />
+
+    <!-- Subtítulo -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="18dp"
+        android:text="Ingredientes necessários para refeições da semana"
+        android:layout_marginBottom="11dp"/>
+
+    <!-- Texto do progresso (X de Y itens comprados) -->
+    <TextView
+        android:id="@+id/txtProgresso"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="24dp"
+        android:text="0 de 0 itens comprados"
+        android:textColor="#119488"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp"/>
+
+    <!-- Barra de progresso: progressTint = cor da barra preenchida | progressBackgroundTint = cor da barra vazia -->
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="361dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="24dp"
+        android:max="100"
+        android:progressTint="#119488"
+        android:progressBackgroundTint="#E0E0E0"
+        android:layout_marginBottom="15dp"/>
+
+</LinearLayout>
+
+<!-- ÁREA CINZA (LISTA) -->
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:background="#F2F2F2">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+</LinearLayout>
+
+</LinearLayout>
+
