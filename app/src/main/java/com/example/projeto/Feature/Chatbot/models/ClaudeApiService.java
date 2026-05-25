@@ -20,7 +20,7 @@ public class ClaudeApiService {
     private static final String API_KEY = BuildConfig.CLAUDE_API_KEY;
     private static final String MODEL = "claude-sonnet-4-5";
 
-    private static final String SYSTEM_PROMPT = "Você é um assistente de pratos para pessoas com diabetes, " +
+    private static final String SYSTEM_PROMPT = "Você é um assistente de pratos para pessoas com , " +
             "doença celíaca e intolerância à lactose. " +
             "Ajude o usuário a encontrar pratos COM ou SEM ingredientes específicos. " +
             "Responda sempre em português, de forma curta e direta. " +
