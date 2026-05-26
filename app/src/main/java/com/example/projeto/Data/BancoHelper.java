@@ -24,7 +24,6 @@ public class BancoHelper extends SQLiteOpenHelper {
             "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"
     };
 
-    //jewviojversjnpitbq4jeoipjnkqwsop  3jqrsjn grkk
     public BancoHelper(Context context) {
         super(context, NOME_BANCO, null, VERSAO);
     }

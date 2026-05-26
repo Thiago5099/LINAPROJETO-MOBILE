@@ -57,7 +57,7 @@ public class NutricionistasFragment extends Fragment {
         Spinner spinnerCidade = view.findViewById(R.id.spinnerCidade);
         ArrayAdapter<String> adapterCidade = new ArrayAdapter<>(requireContext(),
                 android.R.layout.simple_spinner_item,
-                new String[]{"Cidade", "São Paulo", "Campinas", "Santos"});
+                new String[]{"Cidade", "São Paulo", "Sorocaba", "Belo Horizonte"});
         adapterCidade.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerCidade.setAdapter(adapterCidade);
 
