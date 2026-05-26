@@ -48,10 +48,10 @@
             android:id="@+id/btnReceita"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#1E8E7E"
             android:text="Ver Receita"
-            android:textColor="@android:color/white"
-            android:backgroundTint="#2E7D32"
-            android:layout_marginTop="8dp"/>
+            android:textColor="@android:color/white" />
 
     </LinearLayout>
 
