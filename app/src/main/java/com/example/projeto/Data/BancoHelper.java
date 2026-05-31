@@ -19,7 +19,7 @@ import java.util.Map;
 public class BancoHelper extends SQLiteOpenHelper {
 
     private static final String NOME_BANCO = "lina_cardapio.db";
-    private static final int VERSAO = 7;
+    private static final int VERSAO = 8;
     private static final String[] DIAS = {
             "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"
     };
@@ -55,11 +55,15 @@ public class BancoHelper extends SQLiteOpenHelper {
                 "dia INTEGER NOT NULL," +
                 "receita_id INTEGER NOT NULL)");
 
+        db.execSQL("CREATE TABLE compras_marcados (" +
+                "chave TEXT PRIMARY KEY)");
+
         inserirReceitasIniciais(db);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS compras_marcados");
         db.execSQL("DROP TABLE IF EXISTS cardapio");
         db.execSQL("DROP TABLE IF EXISTS ingredientes");
         db.execSQL("DROP TABLE IF EXISTS receitas");
@@ -254,6 +258,36 @@ public class BancoHelper extends SQLiteOpenHelper {
         } else {
             atual.setQuantidade(atual.getQuantidade() + quantidade);
         }
+    }
+
+    public void salvarMarcados(java.util.Set<String> chaves) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            db.delete("compras_marcados", null, null);
+            for (String chave : chaves) {
+                ContentValues cv = new ContentValues();
+                cv.put("chave", chave);
+                db.insertOrThrow("compras_marcados", null, cv);
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    public java.util.Set<String> carregarMarcados() {
+        java.util.Set<String> set = new java.util.HashSet<>();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT chave FROM compras_marcados", null);
+        try {
+            while (c.moveToNext()) {
+                set.add(c.getString(0));
+            }
+        } finally {
+            c.close();
+        }
+        return set;
     }
 
     // Inserir todas as Refeições Aqui

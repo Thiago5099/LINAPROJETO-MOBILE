@@ -20,8 +20,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class ComprasFragment extends Fragment {
 
@@ -33,6 +35,7 @@ public class ComprasFragment extends Fragment {
     private final List<ComprasItemLista> listaExibicao = new ArrayList<>();
 
     private ComprasAdapter adapter;
+
     public ComprasFragment() {
         super(R.layout.fragment_compras);
     }
@@ -45,7 +48,7 @@ public class ComprasFragment extends Fragment {
         progressBar = view.findViewById(R.id.progressBar);
         txtProgresso = view.findViewById(R.id.txtProgresso);
 
-        adapter = new ComprasAdapter(listaExibicao, this::atualizarProgresso);
+        adapter = new ComprasAdapter(listaExibicao, this::onCheckChanged);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerView.setAdapter(adapter);
 
@@ -70,7 +73,15 @@ public class ComprasFragment extends Fragment {
     private void carregarLista() {
         if (!isAdded()) return;
 
-        List<ComprasIngrediente> ingredientes = new BancoHelper(requireContext()).gerarListaDeCompras();
+        BancoHelper banco = new BancoHelper(requireContext());
+        List<ComprasIngrediente> ingredientes = banco.gerarListaDeCompras();
+        Set<String> marcados = banco.carregarMarcados();
+
+        for (ComprasIngrediente i : ingredientes) {
+            String chave = chave(i);
+            i.setComprado(marcados.contains(chave));
+        }
+
         listaFinal.clear();
         listaFinal.addAll(ingredientes);
         montarListaComCategorias(listaFinal);
@@ -82,6 +93,26 @@ public class ComprasFragment extends Fragment {
                     "Monte seu cardápio para gerar a lista de compras",
                     Toast.LENGTH_LONG).show();
         }
+    }
+
+    private void onCheckChanged() {
+        atualizarProgresso();
+        salvarMarcados();
+    }
+
+    private void salvarMarcados() {
+        if (!isAdded()) return;
+        Set<String> marcados = new HashSet<>();
+        for (ComprasItemLista item : listaExibicao) {
+            if (item.getTipo() == ComprasItemLista.TIPO_ITEM && item.getIngrediente().isComprado()) {
+                marcados.add(chave(item.getIngrediente()));
+            }
+        }
+        new BancoHelper(requireContext()).salvarMarcados(marcados);
+    }
+
+    private String chave(ComprasIngrediente i) {
+        return i.getNome().trim().toLowerCase() + "|" + i.getUnidade().toLowerCase();
     }
 
     private void montarListaComCategorias(List<ComprasIngrediente> ingredientes) {
