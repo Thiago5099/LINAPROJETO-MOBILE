@@ -19,7 +19,7 @@ import java.util.Map;
 public class BancoHelper extends SQLiteOpenHelper {
 
     private static final String NOME_BANCO = "lina_cardapio.db";
-    private static final int VERSAO = 6;
+    private static final int VERSAO = 7;
     private static final String[] DIAS = {
             "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"
     };
